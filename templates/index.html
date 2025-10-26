@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fake News Detector</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>📰 Fake News Detection</h1>
+    <form action="/predict" method="POST">
+      <label>
+        <input type="radio" name="input_type" value="manual" checked> Enter News
+      </label>
+      <label>
+        <input type="radio" name="input_type" value="url"> Enter URL
+      </label>
+
+      <div id="manual-input">
+        <input type="text" name="title" placeholder="News Title" required>
+        <textarea name="content" placeholder="News Content" required></textarea>
+      </div>
+
+      <div id="url-input" style="display:none;">
+        <input type="text" name="url" placeholder="Enter news article URL">
+      </div>
+
+      <button type="submit">Check News</button>
+    </form>
+  </div>
+
+  <script>
+    const manual = document.getElementById('manual-input');
+    const urlInput = document.getElementById('url-input');
+    const radios = document.querySelectorAll('input[name="input_type"]');
+    radios.forEach(r => {
+      r.addEventListener('change', () => {
+        if (r.value === 'manual') {
+          manual.style.display = 'block';
+          urlInput.style.display = 'none';
+        } else {
+          manual.style.display = 'none';
+          urlInput.style.display = 'block';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
