@@ -55,7 +55,7 @@ source venv/bin/activate
 #Install dependencies
 #Install all required libraries using pip:
 
-pip install flask pandas numpy scikit-learn selenium beautifulsoup4 requests joblib
+pip install flask pandas numpy scikit-learn selenium beautifulsoup4 requests joblib webdriver-manager
 
 #Run the application
 #Start the Flask app by running:
